@@ -23,3 +23,28 @@ erDiagram
         float preco
     }
 ```
+
+
+```mermaid
+classDiagram
+    class ContaBancaria {
+        +String titular
+        -double saldo
+        +depositar(double valor) void
+        +sacar(double valor) boolean
+    }
+
+    class ContaCorrente {
+        +double limiteChequeEspecial
+        +sacar(double valor) boolean
+    }
+
+    class Cliente {
+        +String nome
+        +String cpf
+    }
+
+    ContaBancaria <|-- ContaCorrente : herda
+    Cliente "1" --> "1..*" ContaBancaria : possui
+```
+
